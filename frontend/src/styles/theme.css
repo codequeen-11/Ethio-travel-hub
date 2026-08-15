@@ -1,0 +1,18 @@
+:root {
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+
+  --secondary: #d4a017;
+
+  --background: #f8fafc;
+
+  --foreground: #0f172a;
+
+  --muted: #64748b;
+
+  --border: #e2e8f0;
+
+  --card: #ffffff;
+
+  --radius: 1rem;
+} 
