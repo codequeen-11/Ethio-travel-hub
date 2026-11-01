@@ -10,6 +10,9 @@ import { clearAuthSession, getStoredUser, type User } from "#/lib/auth";
 const links = [
   { to: "/", label: "Home" },
   { to: "/tours", label: "Tours" },
+  { to: "/destinations", label: "Destinations" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ];
 
 export function Navbar() {

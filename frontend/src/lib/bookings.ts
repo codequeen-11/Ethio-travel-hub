@@ -42,3 +42,4 @@ export async function createBooking(payload: CreateBookingPayload): Promise<Crea
 export async function getMyBookings(): Promise<Booking[]> {
   return apiFetch<Booking[]>("/bookings/my");
 }
+
