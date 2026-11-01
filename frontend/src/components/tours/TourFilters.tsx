@@ -9,11 +9,13 @@ interface TourFiltersProps {
 
 const categories = [
   "All",
+  "Culture",
   "Adventure",
-  "Cultural",
   "Nature",
+  "Wildlife",
   "History",
 ];
+
 export function TourFilters({
   category,
   duration,
@@ -50,7 +52,7 @@ export function TourFilters({
                 type="radio"
                 name="category"
                 value={item}
-                checked={category === item}
+                checked={category.toLowerCase() === item.toLowerCase()}
                 onChange={() => onCategoryChange(item)}
                 className="h-4 w-4 accent-teal-700"
               />
@@ -67,38 +69,62 @@ export function TourFilters({
           Duration
         </h4>
 
-        <select
-          value={duration}
-          onChange={(event) =>
-            onDurationChange(event.target.value)
-          }
-          className="mt-3 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-teal-500"
-        >
-          <option value="all">Any duration</option>
-          <option value="short">1–3 days</option>
-          <option value="medium">4–7 days</option>
-          <option value="long">8+ days</option>
-        </select>
+        <div className="mt-3 space-y-2">
+          {[
+            { label: "Any duration", value: "all" },
+            { label: "1-3 days", value: "short" },
+            { label: "4-7 days", value: "medium" },
+            { label: "8+ days", value: "long" },
+          ].map((item) => (
+            <label
+              key={item.value}
+              className="flex cursor-pointer items-center gap-3 rounded-lg p-2 text-sm text-slate-600 hover:bg-slate-50"
+            >
+              <input
+                type="radio"
+                name="duration"
+                value={item.value}
+                checked={duration === item.value}
+                onChange={() => onDurationChange(item.value)}
+                className="h-4 w-4 accent-teal-700"
+              />
+
+              {item.label}
+            </label>
+          ))}
+        </div>
       </div>
 
       {/* Price */}
       <div className="mt-6 border-t border-slate-100 pt-6">
         <h4 className="text-sm font-semibold text-slate-900">
-          Price
+          Price range
         </h4>
 
-        <select
-          value={price}
-          onChange={(event) =>
-            onPriceChange(event.target.value)
-          }
-          className="mt-3 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-teal-500"
-        >
-          <option value="all">Any price</option>
-          <option value="under100">Under $100</option>
-          <option value="100-300">$100 – $300</option>
-          <option value="300+">$300+</option>
-        </select>
+        <div className="mt-3 space-y-2">
+          {[
+            { label: "All prices", value: "all" },
+            { label: "Under $100", value: "under100" },
+            { label: "$100 - $300", value: "100-300" },
+            { label: "$300+", value: "300+" },
+          ].map((item) => (
+            <label
+              key={item.value}
+              className="flex cursor-pointer items-center gap-3 rounded-lg p-2 text-sm text-slate-600 hover:bg-slate-50"
+            >
+              <input
+                type="radio"
+                name="price"
+                value={item.value}
+                checked={price === item.value}
+                onChange={() => onPriceChange(item.value)}
+                className="h-4 w-4 accent-teal-700"
+              />
+
+              {item.label}
+            </label>
+          ))}
+        </div>
       </div>
     </aside>
   );
