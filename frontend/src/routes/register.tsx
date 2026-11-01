@@ -1,24 +1,55 @@
- import {
+import {
   ArrowRight,
   Check,
   Eye,
   EyeOff,
+  Loader2,
 } from "lucide-react";
 import { useState } from "react";
 import {
   createFileRoute,
   Link,
+  useNavigate,
 } from "@tanstack/react-router";
 
 import { MarketingLayout } from "#/layouts/MarketingLayout";
 import { Container } from "#/components/common/Container";
 import { Button } from "#/components/ui/Button";
+import { login, register } from "#/lib/auth";
 
 function RegisterPage() {
+  const navigate = useNavigate();
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [role, setRole] = useState<"traveler" | "agency">(
-    "traveler",
-  );
+  const [role, setRole] = useState<"traveler" | "agency">("traveler");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!fullName || !email || !password) {
+      setError("Please fill in all required fields.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError(null);
+      const backendRole = role === "agency" ? "AGENCY" : "TRAVELER";
+      await register(fullName, email, password, backendRole);
+      // Automatically log the user in after registration
+      await login(email, password);
+      navigate({ to: "/tours" });
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to create account. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <MarketingLayout>
@@ -35,12 +66,17 @@ function RegisterPage() {
               </h1>
 
               <p className="mt-3 text-sm leading-6 text-slate-500">
-                Start discovering and planning your Ethiopian
-                adventures.
+                Start discovering and planning your Ethiopian adventures.
               </p>
             </div>
 
             <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+              {error && (
+                <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                  {error}
+                </div>
+              )}
+
               {/* Account type */}
               <div>
                 <p className="text-sm font-semibold text-slate-900">
@@ -58,11 +94,10 @@ function RegisterPage() {
                     }`}
                   >
                     <p className="text-sm font-semibold text-slate-900">
-                      Travel
+                      Explore tours
                     </p>
-
                     <p className="mt-1 text-xs text-slate-500">
-                      Discover and book tours
+                      I'm a traveler
                     </p>
                   </button>
 
@@ -76,35 +111,35 @@ function RegisterPage() {
                     }`}
                   >
                     <p className="text-sm font-semibold text-slate-900">
-                      Manage tours
+                      Offer tours
                     </p>
-
                     <p className="mt-1 text-xs text-slate-500">
-                      Grow your travel business
+                      I'm a travel agency
                     </p>
                   </button>
                 </div>
               </div>
 
-              <form className="mt-7 space-y-5">
-                {/* Name */}
+              <form onSubmit={handleSubmit} className="mt-6 space-y-5">
                 <div>
                   <label
-                    htmlFor="name"
+                    htmlFor="register-name"
                     className="block text-sm font-medium text-slate-700"
                   >
                     Full name
                   </label>
 
                   <input
-                    id="name"
+                    id="register-name"
                     type="text"
-                    placeholder="Your full name"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="e.g. Abebe Bikila"
+                    required
                     className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                   />
                 </div>
 
-                {/* Email */}
                 <div>
                   <label
                     htmlFor="register-email"
@@ -116,12 +151,14 @@ function RegisterPage() {
                   <input
                     id="register-email"
                     type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
+                    required
                     className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                   />
                 </div>
 
-                {/* Password */}
                 <div>
                   <label
                     htmlFor="register-password"
@@ -133,24 +170,20 @@ function RegisterPage() {
                   <div className="relative mt-2">
                     <input
                       id="register-password"
-                      type={
-                        showPassword ? "text" : "password"
-                      }
-                      placeholder="Create a password"
+                      type={showPassword ? "text" : "password"}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Create a strong password"
+                      required
+                      minLength={6}
                       className="min-h-12 w-full rounded-xl border border-slate-300 px-4 pr-12 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                     />
 
                     <button
                       type="button"
-                      onClick={() =>
-                        setShowPassword((value) => !value)
-                      }
-                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-                      aria-label={
-                        showPassword
-                          ? "Hide password"
-                          : "Show password"
-                      }
+                      onClick={() => setShowPassword((value) => !value)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-400 hover:bg-slate-100"
+                      aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword ? (
                         <EyeOff className="h-5 w-5" />
@@ -161,25 +194,14 @@ function RegisterPage() {
                   </div>
                 </div>
 
-                {/* Terms */}
-                <label className="flex items-start gap-3">
-                  <input
-                    type="checkbox"
-                    className="mt-1 h-4 w-4 rounded accent-teal-700"
-                  />
-
-                  <span className="text-xs leading-5 text-slate-500">
-                    I agree to the EthioTravel Hub terms and
-                    privacy policy.
-                  </span>
-                </label>
-
                 <Button
                   type="submit"
-                  className="w-full"
+                  disabled={loading}
+                  className="w-full flex items-center justify-center gap-2"
                 >
-                  Create account
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+                  {loading ? "Creating account..." : "Create account"}
+                  {!loading && <ArrowRight className="h-4 w-4" />}
                 </Button>
               </form>
 
@@ -200,7 +222,7 @@ function RegisterPage() {
                       className="flex items-center gap-2 text-sm text-slate-600"
                     >
                       <Check className="h-4 w-4 text-teal-600" />
-                      {item}
+                      <span>{item}</span>
                     </div>
                   ))}
                 </div>

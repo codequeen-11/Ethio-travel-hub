@@ -1,23 +1,26 @@
-
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { LogOut, Menu, User as UserIcon, X } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
 
 import { Container } from "#/components/common/Container";
 import { Logo } from "#/components/common/Logo";
 import { Button } from "#/components/ui/Button";
+import { clearAuthSession, getStoredUser, type User } from "#/lib/auth";
 
 const links = [
   { to: "/", label: "Home" },
   { to: "/tours", label: "Tours" },
-  { to: "/destinations", label: "Destinations" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
 ];
 
 export function Navbar() {
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    setUser(getStoredUser());
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,7 +28,6 @@ export function Navbar() {
     };
 
     handleScroll();
-
     window.addEventListener("scroll", handleScroll);
 
     return () => {
@@ -59,6 +61,13 @@ export function Navbar() {
     setMobileOpen(false);
   };
 
+  const handleLogout = () => {
+    clearAuthSession();
+    setUser(null);
+    closeMobileMenu();
+    navigate({ to: "/" });
+  };
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
@@ -76,7 +85,7 @@ export function Navbar() {
             className="shrink-0"
             aria-label="EthioTravel Hub home"
           >
-            <Logo light={!scrolled}/>
+            <Logo light={!scrolled} />
           </Link>
 
           {/* Desktop navigation */}
@@ -87,8 +96,8 @@ export function Navbar() {
                 to={link.to}
                 activeProps={{
                   className: scrolled
-                    ? "text-teal-700"
-                    : "text-white",
+                    ? "text-teal-700 font-semibold"
+                    : "text-white font-semibold",
                 }}
                 inactiveProps={{
                   className: scrolled
@@ -104,15 +113,43 @@ export function Navbar() {
 
           {/* Desktop actions */}
           <div className="hidden items-center gap-3 lg:flex">
-            <Button
-              variant={scrolled ? "outline" : "ghost"}
-            >
-              Login
-            </Button>
+            {user ? (
+              <div className="flex items-center gap-3">
+                <span
+                  className={`text-sm font-medium flex items-center gap-1.5 ${
+                    scrolled ? "text-slate-800" : "text-white"
+                  }`}
+                >
+                  <UserIcon className="h-4 w-4 text-teal-600" />
+                  {user.fullName.split(" ")[0]}
+                </span>
 
-            <Button>
-              Get Started
-            </Button>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className={`inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                    scrolled
+                      ? "border border-slate-200 text-slate-700 hover:bg-slate-50"
+                      : "bg-white/10 text-white hover:bg-white/20"
+                  }`}
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  Sign out
+                </button>
+              </div>
+            ) : (
+              <>
+                <Link to="/login">
+                  <Button variant={scrolled ? "outline" : "ghost"}>
+                    Login
+                  </Button>
+                </Link>
+
+                <Link to="/register">
+                  <Button>Get Started</Button>
+                </Link>
+              </>
+            )}
           </div>
 
           {/* Mobile menu button */}
@@ -169,16 +206,33 @@ export function Navbar() {
             ))}
 
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <Button
-                variant="outline"
-                className="w-full sm:flex-1"
-              >
-                Login
-              </Button>
+              {user ? (
+                <div className="flex flex-col gap-2">
+                  <p className="text-sm font-semibold text-slate-900">
+                    Signed in as {user.fullName} ({user.role})
+                  </p>
+                  <Button
+                    variant="outline"
+                    onClick={handleLogout}
+                    className="w-full flex items-center justify-center gap-2"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Sign out
+                  </Button>
+                </div>
+              ) : (
+                <>
+                  <Link to="/login" onClick={closeMobileMenu} className="w-full sm:flex-1">
+                    <Button variant="outline" className="w-full">
+                      Login
+                    </Button>
+                  </Link>
 
-              <Button className="w-full sm:flex-1">
-                Get Started
-              </Button>
+                  <Link to="/register" onClick={closeMobileMenu} className="w-full sm:flex-1">
+                    <Button className="w-full">Get Started</Button>
+                  </Link>
+                </>
+              )}
             </div>
           </nav>
         </Container>

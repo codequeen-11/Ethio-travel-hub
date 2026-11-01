@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   CalendarDays,
   Check,
@@ -10,34 +10,48 @@ import {
 import {
   createFileRoute,
   Link,
-  notFound,
   useNavigate,
 } from "@tanstack/react-router";
 
 import { MarketingLayout } from "#/layouts/MarketingLayout";
 import { Container } from "#/components/common/Container";
 import { Button } from "#/components/ui/Button";
-import { tours } from "#/data/tours";
+import { tours as staticTours } from "#/data/tours";
+import { getTour, type Tour } from "#/lib/tours";
 
 function BookingPage() {
   const navigate = useNavigate();
   const { tourId } = Route.useParams();
 
-  const tour = tours.find(
-    (item) => item.id === tourId,
-  );
+  const [tour, setTour] = useState<Tour | null>(() => {
+    const found = staticTours.find((item) => item.id === tourId);
+    return found ? (found as unknown as Tour) : null;
+  });
 
-  if (!tour) {
-    throw notFound();
-  }
-
+  const [loading, setLoading] = useState(!tour);
   const [travelers, setTravelers] = useState(1);
   const [date, setDate] = useState("");
 
-  const total = useMemo(
-    () => tour.price * travelers,
-    [tour.price, travelers],
-  );
+  useEffect(() => {
+    let isMounted = true;
+    async function loadTour() {
+      try {
+        const data = await getTour(tourId);
+        if (isMounted) setTour(data);
+      } catch {
+        // Fall back to static tour if available
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    }
+    loadTour();
+    return () => {
+      isMounted = false;
+    };
+  }, [tourId]);
+
+  const price = Number(tour?.price ?? 0);
+  const total = useMemo(() => price * travelers, [price, travelers]);
 
   const increaseTravelers = () => {
     setTravelers((current) => Math.min(current + 1, 12));
@@ -47,11 +61,49 @@ function BookingPage() {
     setTravelers((current) => Math.max(current - 1, 1));
   };
 
+  if (loading && !tour) {
+    return (
+      <MarketingLayout>
+        <main className="min-h-screen bg-slate-50 pt-24 text-center">
+          <div className="py-20">
+            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-teal-700" />
+            <p className="mt-4 text-sm text-slate-500">Preparing booking...</p>
+          </div>
+        </main>
+      </MarketingLayout>
+    );
+  }
+
+  if (!tour) {
+    return (
+      <MarketingLayout>
+        <main className="min-h-screen bg-slate-50 pt-24">
+          <Container>
+            <div className="mx-auto max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm my-16">
+              <h1 className="text-xl font-bold text-slate-900">Tour Not Found</h1>
+              <p className="mt-2 text-sm text-slate-500">
+                Could not find the travel experience to book.
+              </p>
+              <Link
+                to="/tours"
+                className="mt-6 inline-block rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
+              >
+                Back to tours
+              </Link>
+            </div>
+          </Container>
+        </main>
+      </MarketingLayout>
+    );
+  }
+
+  const image = tour.imageUrl ?? tour.image ?? "https://images.unsplash.com/photo-1548013146-72479768bada";
+
   return (
     <MarketingLayout>
       <main className="min-h-screen bg-slate-50 pt-24">
         <Container>
-          {/* Back */}
+          {/* Back button */}
           <Link
             to="/tours/$tourId"
             params={{ tourId }}
@@ -72,8 +124,7 @@ function BookingPage() {
               </h1>
 
               <p className="mt-3 max-w-2xl text-slate-600">
-                Choose your travel date and number of travelers
-                to continue your booking.
+                Choose your travel date and number of travelers to continue your booking.
               </p>
             </div>
 
@@ -106,44 +157,35 @@ function BookingPage() {
                       id="travel-date"
                       type="date"
                       value={date}
-                      onChange={(event) =>
-                        setDate(event.target.value)
-                      }
-                      min={
-                        new Date()
-                          .toISOString()
-                          .split("T")[0]
-                      }
+                      onChange={(event) => setDate(event.target.value)}
+                      min={new Date().toISOString().split("T")[0]}
                       className="min-h-12 w-full rounded-xl border border-slate-300 bg-white pl-12 pr-4 text-sm text-slate-900 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                     />
                   </div>
                 </div>
 
                 {/* Travelers */}
-                <div className="mt-7">
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
-                      Travelers
-                    </p>
+                <div className="mt-8 border-t border-slate-100 pt-8">
+                  <label className="block text-sm font-semibold text-slate-900">
+                    Number of travelers
+                  </label>
 
-                    <p className="mt-1 text-sm text-slate-500">
-                      Maximum 12 travelers per booking
-                    </p>
-                  </div>
+                  <p className="mt-1 text-sm text-slate-500">
+                    Ages 12 and above. Up to 12 travelers per booking.
+                  </p>
 
-                  <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-300 p-4">
+                  <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 p-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50">
-                        <Users className="h-5 w-5 text-teal-700" />
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+                        <Users className="h-5 w-5" />
                       </div>
 
                       <div>
                         <p className="text-sm font-semibold text-slate-900">
                           Travelers
                         </p>
-
                         <p className="text-xs text-slate-500">
-                          Adults
+                          ${price} per person
                         </p>
                       </div>
                     </div>
@@ -152,23 +194,21 @@ function BookingPage() {
                       <button
                         type="button"
                         onClick={decreaseTravelers}
-                        disabled={travelers === 1}
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
-                        aria-label="Decrease travelers"
+                        disabled={travelers <= 1}
+                        className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-50 disabled:opacity-40"
                       >
                         <Minus className="h-4 w-4" />
                       </button>
 
-                      <span className="w-6 text-center font-semibold text-slate-900">
+                      <span className="w-8 text-center text-base font-semibold text-slate-900">
                         {travelers}
                       </span>
 
                       <button
                         type="button"
                         onClick={increaseTravelers}
-                        disabled={travelers === 12}
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
-                        aria-label="Increase travelers"
+                        disabled={travelers >= 12}
+                        className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-50 disabled:opacity-40"
                       >
                         <Plus className="h-4 w-4" />
                       </button>
@@ -176,91 +216,29 @@ function BookingPage() {
                   </div>
                 </div>
 
-                {/* Traveler information */}
-                <div className="mt-10 border-t border-slate-100 pt-8">
-                  <h2 className="text-xl font-bold text-slate-900">
-                    Traveler information
-                  </h2>
-
-                  <p className="mt-1 text-sm text-slate-500">
-                    We'll need these details to confirm your
-                    booking.
-                  </p>
-
-                  <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="first-name"
-                        className="block text-sm font-medium text-slate-700"
-                      >
-                        First name
-                      </label>
-
-                      <input
-                        id="first-name"
-                        type="text"
-                        placeholder="Aisha"
-                        className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="last-name"
-                        className="block text-sm font-medium text-slate-700"
-                      >
-                        Last name
-                      </label>
-
-                      <input
-                        id="last-name"
-                        type="text"
-                        placeholder="Hussein"
-                        className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2">
-                      <label
-                        htmlFor="email"
-                        className="block text-sm font-medium text-slate-700"
-                      >
-                        Email address
-                      </label>
-
-                      <input
-                        id="email"
-                        type="email"
-                        placeholder="you@example.com"
-                        className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
-                      />
-                    </div>
-                  </div>
-                </div>
-
                 <Button
-  className="mt-8 w-full sm:w-auto"
-  disabled={!date}
-  onClick={() =>
-    navigate({
-      to: "/tours/$tourId/payment",
-      params: { tourId },
-      search: {
-        date,
-        travelers,
-      },
-    })
-  }
->
-  Continue to payment
-</Button>
+                  className="mt-8 w-full sm:w-auto"
+                  disabled={!date}
+                  onClick={() =>
+                    navigate({
+                      to: "/tours/$tourId/payment",
+                      params: { tourId },
+                      search: {
+                        date,
+                        travelers,
+                      },
+                    })
+                  }
+                >
+                  Continue to payment
+                </Button>
               </section>
 
-              {/* Summary */}
+              {/* Summary sidebar */}
               <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:sticky lg:top-28">
                 <div className="overflow-hidden rounded-xl">
                   <img
-                    src={tour.image}
+                    src={image}
                     alt={tour.title}
                     className="h-48 w-full object-cover"
                   />
@@ -284,34 +262,19 @@ function BookingPage() {
 
                 <div className="space-y-4 text-sm">
                   <div className="flex justify-between gap-4">
-                    <span className="text-slate-500">
-                      Price per traveler
-                    </span>
-
-                    <span className="font-medium text-slate-900">
-                      ${tour.price}
-                    </span>
+                    <span className="text-slate-500">Price per traveler</span>
+                    <span className="font-medium text-slate-900">${price}</span>
                   </div>
 
                   <div className="flex justify-between gap-4">
-                    <span className="text-slate-500">
-                      Travelers
-                    </span>
-
-                    <span className="font-medium text-slate-900">
-                      {travelers}
-                    </span>
+                    <span className="text-slate-500">Travelers</span>
+                    <span className="font-medium text-slate-900">{travelers}</span>
                   </div>
 
                   {date && (
                     <div className="flex justify-between gap-4">
-                      <span className="text-slate-500">
-                        Date
-                      </span>
-
-                      <span className="font-medium text-slate-900">
-                        {date}
-                      </span>
+                      <span className="text-slate-500">Date</span>
+                      <span className="font-medium text-slate-900">{date}</span>
                     </div>
                   )}
                 </div>
@@ -319,10 +282,7 @@ function BookingPage() {
                 <div className="my-6 border-t border-slate-100" />
 
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-900">
-                    Total
-                  </span>
-
+                  <span className="font-semibold text-slate-900">Total</span>
                   <span className="text-2xl font-bold text-slate-900">
                     ${total}
                   </span>
@@ -331,7 +291,7 @@ function BookingPage() {
                 <div className="mt-5 space-y-3">
                   <div className="flex gap-2 text-xs text-slate-500">
                     <Check className="h-4 w-4 shrink-0 text-teal-600" />
-                    Secure booking
+                    Secure booking & verified local guides
                   </div>
 
                   <div className="flex gap-2 text-xs text-slate-500">
@@ -348,8 +308,6 @@ function BookingPage() {
   );
 }
 
-export const Route = createFileRoute(
-  "/tours/$tourId/book",
-)({
+export const Route = createFileRoute("/tours/$tourId/book")({
   component: BookingPage,
 });

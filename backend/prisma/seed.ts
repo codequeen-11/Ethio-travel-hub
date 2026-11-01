@@ -44,6 +44,20 @@ async function main() {
     },
   });
 
+  const travelerPasswordHash = await bcrypt.hash("TravelerPassword123!", 12);
+  await prisma.user.upsert({
+    where: { email: "traveler@ethiotravel.com" },
+    update: {},
+    create: {
+      fullName: "Abebe Bikila",
+      email: "traveler@ethiotravel.com",
+      passwordHash: travelerPasswordHash,
+      role: UserRole.TRAVELER,
+      status: UserStatus.ACTIVE,
+    },
+  });
+  console.log("✅ Seeded demo traveler: traveler@ethiotravel.com");
+
 
   const tours = [
     {
