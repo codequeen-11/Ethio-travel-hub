@@ -1,12 +1,13 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { MarketingLayout } from "#/layouts/MarketingLayout";
 import { Container } from "#/components/common/Container";
 
-import { tours } from "#/data/tours";
+// import { tours } from "#/data/tours";
+import { getTours, type Tour } from "#/lib/tours";
 import { TourCard } from "#/components/tours/TourCard";
 import { TourSearch } from "#/components/tours/TourSearch";
 import { TourFilters } from "#/components/tours/TourFilters";
@@ -17,6 +18,32 @@ function ToursPage() {
   const [duration, setDuration] = useState("all");
   const [price, setPrice] = useState("all");
   const [sort, setSort] = useState("popular");
+
+  const [tours, setTours] = useState<Tour[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+useEffect(() => {
+  async function loadTours() {
+    try {
+      setLoading(true);
+
+      const response = await getTours();
+
+      setTours(response.data);
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Unable to load tours",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  loadTours();
+}, []);
 
   const filteredTours = useMemo(() => {
     let result = tours.filter((tour) => {
@@ -35,20 +62,28 @@ function ToursPage() {
       const matchesDuration =
         duration === "all" ||
         (duration === "short" &&
-          tour.duration <= 3) ||
+          tour.durationDays <= 3) ||
         (duration === "medium" &&
-          tour.duration >= 4 &&
-          tour.duration <= 7) ||
+          tour.durationDays >= 4 &&
+          tour.durationDays <= 7) ||
         (duration === "long" &&
-          tour.duration >= 8);
+          tour.durationDays >= 8);
 
       const matchesPrice =
-        price === "all" ||
-        (price === "under100" && tour.price < 100) ||
-        (price === "100-300" &&
-          tour.price >= 100 &&
-          tour.price <= 300) ||
-        (price === "300+" && tour.price > 300);
+      price === "all" ||
+  (price === "under100" &&
+    Number(tour.price) < 100) ||
+  (price === "100-300" &&
+    Number(tour.price) >= 100 &&
+    Number(tour.price) <= 300) ||
+  (price === "300+" &&
+    Number(tour.price) > 300);
+        // price === "all" ||
+        // (price === "under100" && tour.price < 100) ||
+        // (price === "100-300" &&
+        //   tour.price >= 100 &&
+        //   tour.price <= 300) ||
+        // (price === "300+" && tour.price > 300);
 
       return (
         matchesSearch &&
@@ -59,24 +94,68 @@ function ToursPage() {
     });
 
     result = [...result].sort((a, b) => {
+      // if (sort === "price-low") {
+      //   return a.price - b.price;
+      // }
+
+      // if (sort === "price-high") {
+      //   return b.price - a.price;
+      // }
+
+      // if (sort === "rating") {
+      //   return b.rating - a.rating;
+      // }
       if (sort === "price-low") {
-        return a.price - b.price;
-      }
+    return Number(a.price) - Number(b.price);
+  }
 
-      if (sort === "price-high") {
-        return b.price - a.price;
-      }
+  if (sort === "price-high") {
+    return Number(b.price) - Number(a.price);
+  }
 
-      if (sort === "rating") {
-        return b.rating - a.rating;
-      }
+  if (sort === "rating") {
+    return Number(b.rating) - Number(a.rating);
+  }
 
       return Number(b.featured) - Number(a.featured);
     });
 
     return result;
   }, [search, category, duration, price, sort]);
+  
+  if (loading) {
+  return (
+    <MarketingLayout>
+      <main className="flex min-h-screen items-center justify-center bg-slate-50 pt-20">
+        <div className="text-center">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-teal-700" />
 
+          <p className="mt-4 text-sm text-slate-500">
+            Discovering amazing tours...
+          </p>
+        </div>
+      </main>
+    </MarketingLayout>
+  );
+}
+
+if (error) {
+  return (
+    <MarketingLayout>
+      <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 pt-20">
+        <div className="max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm">
+          <h1 className="text-xl font-bold text-slate-900">
+            Unable to load tours
+          </h1>
+
+          <p className="mt-2 text-sm text-slate-500">
+            {error}
+          </p>
+        </div>
+      </main>
+    </MarketingLayout>
+  );
+}
   return (
     <MarketingLayout>
       <main className="min-h-screen bg-slate-50 pt-20">

@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: ethiotravel-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ethiotravel
+      POSTGRES_PASSWORD: TestPassword123!
+      POSTGRES_DB: ethiotravel
+    ports:
+      - "5433:5432"
+    volumes:
+      - ethiotravel_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  ethiotravel_postgres_data:
+
+# services:
+#   postgres:
+#     image: postgres:17
+#     container_name: ethiotravel-postgres
+#     restart: unless-stopped
+#     environment:
+#       POSTGRES_USER: ethiotravel
+#       POSTGRES_PASSWORD: ethiotravel_dev
+#       POSTGRES_DB: ethiotravel
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - ethiotravel_postgres_data:/var/lib/postgresql/data
+
+# volumes:
+#   ethiotravel_postgres_data:

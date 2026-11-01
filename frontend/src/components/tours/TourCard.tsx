@@ -1,6 +1,7 @@
 import { Clock, MapPin, Star } from "lucide-react";
 
-import type { Tour } from "#/data/tours";
+// import type { Tour } from "#/data/tours";
+import type { Tour } from "#/lib/tours";
 import { Link } from "@tanstack/react-router";
 
 interface TourCardProps {
@@ -13,7 +14,11 @@ export function TourCard({ tour }: TourCardProps) {
       {/* Image */}
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
-          src={tour.image}
+          // src={tour.image}
+          src={
+  tour.imageUrl ??
+  "https://images.unsplash.com/photo-1548013146-72479768bada"
+}
           alt={tour.title}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
@@ -62,8 +67,10 @@ export function TourCard({ tour }: TourCardProps) {
 
           <div className="flex items-center gap-1.5 text-sm text-slate-500">
             <Clock className="h-4 w-4" />
-            {tour.duration}{" "}
-            {tour.duration === 1 ? "day" : "days"}
+            {/* {tour.duration}{" "}
+             */}
+             {tour.durationDays}
+            {tour.durationDays === 1 ? "day" : "days"}
           </div>
         </div>
 

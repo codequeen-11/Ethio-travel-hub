@@ -1,3 +1,4 @@
+// import { getTours } from "#/lib/tours";
 
 export interface Tour {
   id: string;
@@ -26,6 +27,7 @@ export interface Tour {
 }
 
 export const tours: Tour[] = [
+// export const tours = await getTours();
   {
     id: "simien-mountains-adventure",
     title: "Simien Mountains Adventure",

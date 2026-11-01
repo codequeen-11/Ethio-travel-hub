@@ -14,7 +14,6 @@ const categories = [
   "Nature",
   "History",
 ];
-
 export function TourFilters({
   category,
   duration,
