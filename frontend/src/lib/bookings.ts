@@ -1,5 +1,15 @@
 import { apiFetch } from "./api";
 
+export interface BookingTour {
+  id: string;
+  title: string;
+  slug?: string;
+  destination: string;
+  imageUrl?: string | null;
+  durationDays: number;
+  price: number | string;
+}
+
 export interface Booking {
   id: string;
   bookingNumber: string;
@@ -11,14 +21,7 @@ export interface Booking {
   status: "PENDING" | "CONFIRMED" | "CANCELLED";
   paymentStatus: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
   createdAt: string;
-  tour: {
-    id: string;
-    title: string;
-    destination: string;
-    imageUrl?: string | null;
-    durationDays: number;
-    price: number | string;
-  };
+  tour: BookingTour;
 }
 
 export interface CreateBookingPayload {
@@ -28,6 +31,11 @@ export interface CreateBookingPayload {
 }
 
 export interface CreateBookingResponse {
+  message: string;
+  booking: Booking;
+}
+
+export interface CancelBookingResponse {
   message: string;
   booking: Booking;
 }
@@ -43,3 +51,8 @@ export async function getMyBookings(): Promise<Booking[]> {
   return apiFetch<Booking[]>("/bookings/my");
 }
 
+export async function cancelBooking(bookingId: string): Promise<CancelBookingResponse> {
+  return apiFetch<CancelBookingResponse>(`/bookings/${bookingId}/cancel`, {
+    method: "PATCH",
+  });
+}

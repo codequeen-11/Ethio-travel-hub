@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LogOut, Menu, User as UserIcon, X } from "lucide-react";
+import { Compass, LogOut, Menu, User as UserIcon, X } from "lucide-react";
 import { Link, useNavigate } from "@tanstack/react-router";
 
 import { Container } from "#/components/common/Container";
@@ -118,6 +118,18 @@ export function Navbar() {
           <div className="hidden items-center gap-3 lg:flex">
             {user ? (
               <div className="flex items-center gap-3">
+                <Link
+                  to="/my-bookings"
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                    scrolled
+                      ? "bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200/60"
+                      : "bg-white/15 text-white hover:bg-white/25 backdrop-blur-sm"
+                  }`}
+                >
+                  <Compass className="h-3.5 w-3.5" />
+                  My Bookings
+                </Link>
+
                 <span
                   className={`text-sm font-medium flex items-center gap-1.5 ${
                     scrolled ? "text-slate-800" : "text-white"
@@ -207,6 +219,17 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+
+            {user && (
+              <Link
+                to="/my-bookings"
+                onClick={closeMobileMenu}
+                className="border-b border-slate-100 py-4 text-base font-semibold text-teal-700 flex items-center gap-2"
+              >
+                <Compass className="h-4 w-4" />
+                My Bookings
+              </Link>
+            )}
 
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               {user ? (
