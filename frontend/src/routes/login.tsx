@@ -34,9 +34,10 @@ function LoginPage() {
     try {
       setLoading(true);
       setError(null);
-      await login(email, password);
-      
-      const destination = search.returnTo || "/tours";
+      const res = await login(email, password);
+
+      const destination =
+        search.returnTo || (res.user.role === "AGENCY" ? "/agency/dashboard" : "/tours");
       navigate({ to: destination });
     } catch (err) {
       setError(

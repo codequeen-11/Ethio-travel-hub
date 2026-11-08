@@ -11,12 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AgencyRouteImport } from './routes/agency'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DestinationsRouteImport } from './routes/destinations'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MyBookingsRouteImport } from './routes/my-bookings'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ToursRouteImport } from './routes/tours'
+import { Route as AgencyIndexRouteImport } from './routes/agency.index'
+import { Route as AgencyDashboardRouteImport } from './routes/agency.dashboard'
+import { Route as AgencyToursRouteImport } from './routes/agency.tours'
 import { Route as ToursIndexRouteImport } from './routes/tours.index'
 import { Route as ToursTourIdRouteImport } from './routes/tours.$tourId'
 import { Route as ToursTourIdIndexRouteImport } from './routes/tours.$tourId.index'
@@ -32,6 +36,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgencyRoute = AgencyRouteImport.update({
+  id: '/agency',
+  path: '/agency',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -63,6 +72,21 @@ const ToursRoute = ToursRouteImport.update({
   id: '/tours',
   path: '/tours',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AgencyIndexRoute = AgencyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AgencyRoute,
+} as any)
+const AgencyDashboardRoute = AgencyDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AgencyRoute,
+} as any)
+const AgencyToursRoute = AgencyToursRouteImport.update({
+  id: '/tours',
+  path: '/tours',
+  getParentRoute: () => AgencyRoute,
 } as any)
 const ToursIndexRoute = ToursIndexRouteImport.update({
   id: '/',
@@ -98,13 +122,17 @@ const ToursTourIdPaymentRoute = ToursTourIdPaymentRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/agency': typeof AgencyRouteWithChildren
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
   '/register': typeof RegisterRoute
   '/tours': typeof ToursRouteWithChildren
+  '/agency/dashboard': typeof AgencyDashboardRoute
+  '/agency/tours': typeof AgencyToursRoute
   '/tours/$tourId': typeof ToursTourIdRouteWithChildren
+  '/agency/': typeof AgencyIndexRoute
   '/tours/': typeof ToursIndexRoute
   '/tours/$tourId/book': typeof ToursTourIdBookRoute
   '/tours/$tourId/confirmation': typeof ToursTourIdConfirmationRoute
@@ -119,6 +147,9 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
   '/register': typeof RegisterRoute
+  '/agency/dashboard': typeof AgencyDashboardRoute
+  '/agency/tours': typeof AgencyToursRoute
+  '/agency': typeof AgencyIndexRoute
   '/tours': typeof ToursIndexRoute
   '/tours/$tourId/book': typeof ToursTourIdBookRoute
   '/tours/$tourId/confirmation': typeof ToursTourIdConfirmationRoute
@@ -129,13 +160,17 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/agency': typeof AgencyRouteWithChildren
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
   '/register': typeof RegisterRoute
   '/tours': typeof ToursRouteWithChildren
+  '/agency/dashboard': typeof AgencyDashboardRoute
+  '/agency/tours': typeof AgencyToursRoute
   '/tours/$tourId': typeof ToursTourIdRouteWithChildren
+  '/agency/': typeof AgencyIndexRoute
   '/tours/': typeof ToursIndexRoute
   '/tours/$tourId/book': typeof ToursTourIdBookRoute
   '/tours/$tourId/confirmation': typeof ToursTourIdConfirmationRoute
@@ -147,13 +182,17 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/agency'
     | '/contact'
     | '/destinations'
     | '/login'
     | '/my-bookings'
     | '/register'
     | '/tours'
+    | '/agency/dashboard'
+    | '/agency/tours'
     | '/tours/$tourId'
+    | '/agency/'
     | '/tours/'
     | '/tours/$tourId/book'
     | '/tours/$tourId/confirmation'
@@ -168,6 +207,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/my-bookings'
     | '/register'
+    | '/agency/dashboard'
+    | '/agency/tours'
+    | '/agency'
     | '/tours'
     | '/tours/$tourId/book'
     | '/tours/$tourId/confirmation'
@@ -177,13 +219,17 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/agency'
     | '/contact'
     | '/destinations'
     | '/login'
     | '/my-bookings'
     | '/register'
     | '/tours'
+    | '/agency/dashboard'
+    | '/agency/tours'
     | '/tours/$tourId'
+    | '/agency/'
     | '/tours/'
     | '/tours/$tourId/book'
     | '/tours/$tourId/confirmation'
@@ -194,6 +240,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AgencyRoute: typeof AgencyRouteWithChildren
   ContactRoute: typeof ContactRoute
   DestinationsRoute: typeof DestinationsRoute
   LoginRoute: typeof LoginRoute
@@ -216,6 +263,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agency': {
+      id: '/agency'
+      path: '/agency'
+      fullPath: '/agency'
+      preLoaderRoute: typeof AgencyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -259,6 +313,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/tours'
       preLoaderRoute: typeof ToursRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/agency/': {
+      id: '/agency/'
+      path: '/'
+      fullPath: '/agency/'
+      preLoaderRoute: typeof AgencyIndexRouteImport
+      parentRoute: typeof AgencyRoute
+    }
+    '/agency/dashboard': {
+      id: '/agency/dashboard'
+      path: '/dashboard'
+      fullPath: '/agency/dashboard'
+      preLoaderRoute: typeof AgencyDashboardRouteImport
+      parentRoute: typeof AgencyRoute
+    }
+    '/agency/tours': {
+      id: '/agency/tours'
+      path: '/tours'
+      fullPath: '/agency/tours'
+      preLoaderRoute: typeof AgencyToursRouteImport
+      parentRoute: typeof AgencyRoute
     }
     '/tours/': {
       id: '/tours/'
@@ -305,6 +380,21 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AgencyRouteChildren {
+  AgencyDashboardRoute: typeof AgencyDashboardRoute
+  AgencyToursRoute: typeof AgencyToursRoute
+  AgencyIndexRoute: typeof AgencyIndexRoute
+}
+
+const AgencyRouteChildren: AgencyRouteChildren = {
+  AgencyDashboardRoute: AgencyDashboardRoute,
+  AgencyToursRoute: AgencyToursRoute,
+  AgencyIndexRoute: AgencyIndexRoute,
+}
+
+const AgencyRouteWithChildren =
+  AgencyRoute._addFileChildren(AgencyRouteChildren)
+
 interface ToursTourIdRouteChildren {
   ToursTourIdBookRoute: typeof ToursTourIdBookRoute
   ToursTourIdConfirmationRoute: typeof ToursTourIdConfirmationRoute
@@ -338,6 +428,7 @@ const ToursRouteWithChildren = ToursRoute._addFileChildren(ToursRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AgencyRoute: AgencyRouteWithChildren,
   ContactRoute: ContactRoute,
   DestinationsRoute: DestinationsRoute,
   LoginRoute: LoginRoute,
