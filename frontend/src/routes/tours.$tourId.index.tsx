@@ -18,6 +18,7 @@ import { Container } from "#/components/common/Container";
 import { tours as staticTours } from "#/data/tours";
 import { TourBookingCard } from "#/components/tours/TourBookingCard";
 import { TourItinerary } from "#/components/tours/TourItinerary";
+import { TourReviews } from "#/components/tours/TourReviews";
 import { getTour, type Tour } from "#/lib/tours";
 
 function TourDetailsPage() {
@@ -312,6 +313,24 @@ function TourDetailsPage() {
                   </p>
                 )}
               </section>
+
+              {/* Customer Reviews & Ratings */}
+              <TourReviews
+                tourId={tour.id}
+                initialRating={Number(tour.rating ?? 0)}
+                initialReviewCount={tour.reviewCount ?? 0}
+                onRatingUpdate={(newRating, newCount) => {
+                  setTour((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          rating: newRating,
+                          reviewCount: newCount,
+                        }
+                      : null,
+                  );
+                }}
+              />
             </div>
 
             {/* Booking Card Sidebar */}
