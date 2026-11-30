@@ -17,7 +17,7 @@ export class BookingsService {
     travelerId: string,
     createBookingDto: CreateBookingDto,
   ) {
-    const { tourId, travelDate, travelers } =
+    const { tourId, travelDate, travelers, paymentStatus } =
       createBookingDto;
 
     // Check that the tour exists
@@ -52,7 +52,7 @@ export class BookingsService {
         totalAmount,
 
         status: "PENDING",
-        paymentStatus: "PENDING",
+        paymentStatus: paymentStatus || "PENDING",
       },
 
       include: {

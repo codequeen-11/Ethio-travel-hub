@@ -18,6 +18,7 @@ import { Container } from "#/components/common/Container";
 import { Button } from "#/components/ui/Button";
 import { tours as staticTours } from "#/data/tours";
 import { getTour, type Tour } from "#/lib/tours";
+import { formatPrice, useCurrency, convertUSD } from "#/lib/currency";
 
 function BookingPage() {
   const navigate = useNavigate();
@@ -28,6 +29,7 @@ function BookingPage() {
     return found ? (found as unknown as Tour) : null;
   });
 
+  const [currency] = useCurrency();
   const [loading, setLoading] = useState(!tour);
   const [travelers, setTravelers] = useState(1);
   const [date, setDate] = useState("");
@@ -263,7 +265,7 @@ function BookingPage() {
                 <div className="space-y-4 text-sm">
                   <div className="flex justify-between gap-4">
                     <span className="text-slate-500">Price per traveler</span>
-                    <span className="font-medium text-slate-900">${price}</span>
+                    <span className="font-medium text-slate-900">{formatPrice(price, currency)}</span>
                   </div>
 
                   <div className="flex justify-between gap-4">
@@ -281,11 +283,18 @@ function BookingPage() {
 
                 <div className="my-6 border-t border-slate-100" />
 
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-900">Total</span>
-                  <span className="text-2xl font-bold text-slate-900">
-                    ${total}
-                  </span>
+                <div className="space-y-1">
+                  <div className="flex items-baseline justify-between">
+                    <span className="font-semibold text-slate-900">Total</span>
+                    <span className="text-2xl font-bold text-slate-900">
+                      {formatPrice(total, currency)}
+                    </span>
+                  </div>
+                  <p className="text-right text-xs text-slate-400">
+                    {currency === "USD"
+                      ? `(~ ብር ${convertUSD(total, "ETB").toLocaleString()} ETB)`
+                      : `(~ $${total.toLocaleString()} USD)`}
+                  </p>
                 </div>
 
                 <div className="mt-5 space-y-3">

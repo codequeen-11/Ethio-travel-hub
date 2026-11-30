@@ -2,14 +2,18 @@ import { CalendarDays, Check, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import type { Tour } from "#/lib/tours";
+import { formatPrice, useCurrency, convertUSD } from "#/lib/currency";
 
 interface TourBookingCardProps {
   tour: Tour;
 }
 
 export function TourBookingCard({ tour }: TourBookingCardProps) {
+  const [currency] = useCurrency();
   const durationDays = tour.durationDays ?? tour.duration ?? 1;
   const slugOrId = tour.slug || tour.id;
+  const priceUSD = Number(tour.price ?? 0);
+  const priceETB = convertUSD(priceUSD, "ETB");
 
   const includedItems: string[] = Array.isArray(tour.includedItems)
     ? tour.includedItems.map((i) => i.item)
@@ -22,13 +26,17 @@ export function TourBookingCard({ tour }: TourBookingCardProps) {
       <div>
         <span className="text-sm text-slate-500">From</span>
 
-        <div className="mt-1 flex items-end gap-1">
-          <span className="text-3xl font-bold text-slate-900">
-            ${tour.price}
+        <div className="mt-1 flex items-baseline gap-2">
+          <span className="text-2xl sm:text-3xl font-bold text-slate-900">
+            {formatPrice(priceUSD, currency)}
           </span>
 
-          <span className="mb-1 text-sm text-slate-500">/ person</span>
+          <span className="text-sm text-slate-500">/ person</span>
         </div>
+
+        <p className="mt-1 text-xs text-slate-400">
+          {currency === "USD" ? `(~ ብር ${priceETB.toLocaleString()} ETB)` : `(~ $${priceUSD.toLocaleString()} USD)`}
+        </p>
       </div>
 
       <div className="mt-6 space-y-3">

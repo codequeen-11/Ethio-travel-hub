@@ -2,12 +2,14 @@ import { Clock, MapPin, Star } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import type { Tour } from "#/lib/tours";
+import { formatPrice, useCurrency } from "#/lib/currency";
 
 interface TourCardProps {
   tour: Tour;
 }
 
 export function TourCard({ tour }: TourCardProps) {
+  const [currency] = useCurrency();
   const durationDays = tour.durationDays ?? tour.duration ?? 1;
   const rating = Number(tour.rating ?? 0).toFixed(1);
   const reviews = tour.reviewCount ?? tour.reviews ?? 0;
@@ -76,8 +78,8 @@ export function TourCard({ tour }: TourCardProps) {
         <div className="mt-5 flex items-end justify-between">
           <div>
             <span className="text-xs text-slate-500">From</span>
-            <p className="text-xl font-bold text-slate-900">
-              ${tour.price}
+            <p className="text-lg sm:text-xl font-bold text-slate-900">
+              {formatPrice(Number(tour.price), currency)}
               <span className="ml-1 text-xs font-normal text-slate-500">
                 / person
               </span>

@@ -6,6 +6,7 @@ import { Container } from "#/components/common/Container";
 import { Logo } from "#/components/common/Logo";
 import { Button } from "#/components/ui/Button";
 import { clearAuthSession, getStoredUser, type User } from "#/lib/auth";
+import { useCurrency } from "#/lib/currency";
 
 const links = [
   { to: "/", label: "Home" },
@@ -20,6 +21,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
+  const [currency, setCurrency] = useCurrency();
 
   useEffect(() => {
     setUser(getStoredUser());
@@ -116,6 +118,46 @@ export function Navbar() {
 
           {/* Desktop actions */}
           <div className="hidden items-center gap-3 lg:flex">
+            {/* Currency Switcher Toggle */}
+            <div
+              className={`flex items-center rounded-xl p-0.5 border text-xs font-semibold transition ${
+                scrolled
+                  ? "bg-slate-100 border-slate-200 text-slate-700"
+                  : "bg-white/10 border-white/20 text-white backdrop-blur-sm"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setCurrency("USD")}
+                className={`px-2 py-1 rounded-lg transition ${
+                  currency === "USD"
+                    ? scrolled
+                      ? "bg-white text-teal-900 shadow-xs font-bold"
+                      : "bg-white/30 text-white font-bold"
+                    : scrolled
+                      ? "text-slate-500 hover:text-slate-800"
+                      : "text-white/70 hover:text-white"
+                }`}
+              >
+                $ USD
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrency("ETB")}
+                className={`px-2 py-1 rounded-lg transition ${
+                  currency === "ETB"
+                    ? scrolled
+                      ? "bg-white text-teal-900 shadow-xs font-bold"
+                      : "bg-white/30 text-white font-bold"
+                    : scrolled
+                      ? "text-slate-500 hover:text-slate-800"
+                      : "text-white/70 hover:text-white"
+                }`}
+              >
+                ብር ETB
+              </button>
+            </div>
+
             {user ? (
               <div className="flex items-center gap-3">
                 {user.role === "AGENCY" ? (
@@ -255,6 +297,37 @@ export function Navbar() {
                 </Link>
               )
             )}
+
+            {/* Mobile Currency Selector */}
+            <div className="mt-4 flex items-center justify-between border-y border-slate-100 py-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Display Currency
+              </span>
+              <div className="flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-200 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setCurrency("USD")}
+                  className={`px-3 py-1 rounded-lg transition ${
+                    currency === "USD"
+                      ? "bg-white text-teal-900 shadow-xs font-bold"
+                      : "text-slate-500"
+                  }`}
+                >
+                  $ USD
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCurrency("ETB")}
+                  className={`px-3 py-1 rounded-lg transition ${
+                    currency === "ETB"
+                      ? "bg-white text-teal-900 shadow-xs font-bold"
+                      : "text-slate-500"
+                  }`}
+                >
+                  ብር ETB
+                </button>
+              </div>
+            </div>
 
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               {user ? (

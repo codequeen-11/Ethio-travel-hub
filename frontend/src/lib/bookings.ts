@@ -28,6 +28,7 @@ export interface CreateBookingPayload {
   tourId: string;
   travelDate: string;
   travelers: number;
+  paymentStatus?: "PENDING" | "PAID";
 }
 
 export interface CreateBookingResponse {

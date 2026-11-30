@@ -25,8 +25,10 @@ import {
   getMyBookings,
   type Booking,
 } from "#/lib/bookings";
+import { formatPrice, useCurrency, convertUSD } from "#/lib/currency";
 
 function MyBookingsPage() {
+  const [currency] = useCurrency();
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -384,8 +386,13 @@ function MyBookingsPage() {
                               <p className="text-xs text-slate-400 text-right">
                                 Total Price
                               </p>
-                              <p className="text-2xl font-bold text-slate-900 text-right">
-                                ${booking.totalAmount}
+                              <p className="text-xl sm:text-2xl font-bold text-slate-900 text-right">
+                                {formatPrice(Number(booking.totalAmount), currency)}
+                              </p>
+                              <p className="text-[11px] text-slate-400 text-right">
+                                {currency === "USD"
+                                  ? `(~ ብር ${convertUSD(Number(booking.totalAmount), "ETB").toLocaleString()} ETB)`
+                                  : `(~ $${Number(booking.totalAmount).toLocaleString()} USD)`}
                               </p>
                             </div>
 
