@@ -181,6 +181,13 @@ export class AgencyService {
             bookings: true,
           },
         },
+        itinerary: {
+          orderBy: {
+            day: "asc",
+          },
+        },
+        includedItems: true,
+        excludedItems: true,
       },
     });
   }

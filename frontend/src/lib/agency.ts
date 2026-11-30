@@ -54,11 +54,29 @@ export interface AgencyDashboardResponse {
   recentBookings: AgencyBooking[];
 }
 
+export interface ItineraryItem {
+  id?: string;
+  day: number;
+  title: string;
+  description: string;
+}
+
+export interface IncludedItem {
+  id?: string;
+  item: string;
+}
+
+export interface ExcludedItem {
+  id?: string;
+  item: string;
+}
+
 export interface AgencyTour {
   id: string;
   title: string;
   slug: string;
   description: string;
+  longDescription?: string | null;
   destination: string;
   location?: string | null;
   category: "CULTURE" | "ADVENTURE" | "NATURE" | "WILDLIFE" | "HISTORY";
@@ -72,6 +90,9 @@ export interface AgencyTour {
   _count?: {
     bookings: number;
   };
+  itinerary?: ItineraryItem[];
+  includedItems?: IncludedItem[];
+  excludedItems?: ExcludedItem[];
 }
 
 export interface CreateTourPayload {
@@ -90,6 +111,11 @@ export interface CreateTourPayload {
   difficulty?: string;
   includedItems?: string[];
   excludedItems?: string[];
+  itinerary?: {
+    day: number;
+    title: string;
+    description: string;
+  }[];
 }
 
 export async function getAgencyDashboard(): Promise<AgencyDashboardResponse> {
@@ -121,9 +147,18 @@ export async function createTour(data: CreateTourPayload): Promise<AgencyTour> {
   });
 }
 
+export async function updateTour(
+  id: string,
+  data: Partial<CreateTourPayload>,
+): Promise<AgencyTour> {
+  return apiFetch<AgencyTour>(`/tours/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  });
+}
+
 export async function deleteTour(id: string): Promise<{ message: string }> {
   return apiFetch<{ message: string }>(`/tours/${id}`, {
     method: "DELETE",
   });
 }
-

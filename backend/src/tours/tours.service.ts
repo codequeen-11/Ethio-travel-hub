@@ -349,6 +349,13 @@ export class ToursService {
             email: true,
           },
         },
+        itinerary: {
+          orderBy: {
+            day: "asc",
+          },
+        },
+        includedItems: true,
+        excludedItems: true,
       },
     });
 
