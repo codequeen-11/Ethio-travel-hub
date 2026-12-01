@@ -3,6 +3,8 @@ import {
   UserRole,
   UserStatus,
   TourCategory,
+  AccommodationType,
+  VehicleType,
 } from "@prisma/client";
 
 import * as bcrypt from "bcrypt";
@@ -690,6 +692,161 @@ async function main() {
       create: guideData,
     });
     console.log(`✅ Seeded guide: ${guide.fullName} (${guide.region})`);
+  }
+
+  const accommodations = [
+    {
+      name: "Limalimo Lodge",
+      slug: "limalimo-lodge-simien",
+      type: AccommodationType.ECO_LODGE,
+      location: "Debark Escarpment",
+      region: "Simien Mountains",
+      description:
+        "Award-winning sustainable eco-lodge perched on the edge of the Simien Mountains escarpment with panoramic sunset cliffs and rammed-earth cottages.",
+      pricePerNightUSD: 240,
+      rating: 4.9,
+      reviewCount: 84,
+      amenities: ["Cliffside Terrace", "Solar Powered", "Fireplace Lounge", "Farm-to-Table Dining", "Guided Walks"],
+      imageUrl: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+      featured: true,
+    },
+    {
+      name: "Sora Lodge Lalibela",
+      slug: "sora-lodge-lalibela",
+      type: AccommodationType.BOUTIQUE_HOTEL,
+      location: "Lalibela Highlands",
+      region: "Lalibela",
+      description:
+        "Modern stone-and-timber boutique sanctuary overlooking the Lasta valleys, just 10 minutes from the iconic rock-hewn churches.",
+      pricePerNightUSD: 145,
+      rating: 4.8,
+      reviewCount: 61,
+      amenities: ["Valley View Balconies", "Breakfast Included", "Airport Shuttle", "Wi-Fi", "Coffee Bar"],
+      imageUrl: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+      featured: true,
+    },
+    {
+      name: "Bale Mountain Lodge",
+      slug: "bale-mountain-lodge-harenna",
+      type: AccommodationType.ECO_LODGE,
+      location: "Harenna Cloud Forest",
+      region: "Bale Mountains",
+      description:
+        "Intimate wilderness lodge nestled inside Katcha Clearing in the Bale Mountains National Park—ideal base for Ethiopian wolf & birding safaris.",
+      pricePerNightUSD: 270,
+      rating: 4.9,
+      reviewCount: 47,
+      amenities: ["Wood-Burning Stoves", "All Meals Included", "Hydro-Electric", "Wildlife Briefings"],
+      imageUrl: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80",
+      featured: true,
+    },
+    {
+      name: "Kuriftu Resort & Spa Lake Tana",
+      slug: "kuriftu-resort-bahir-dar",
+      type: AccommodationType.RESORT,
+      location: "Bahir Dar Waterfront",
+      region: "Bahir Dar",
+      description:
+        "Lush lakeside resort on the shores of Lake Tana featuring infinity pool decks, traditional stone architecture, spa rituals, and boat jetty access.",
+      pricePerNightUSD: 190,
+      rating: 4.7,
+      reviewCount: 112,
+      amenities: ["Lakefront Pool", "Full-Service Spa", "Private Boat Jetty", "Restaurant & Lounge"],
+      imageUrl: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80",
+      featured: false,
+    },
+    {
+      name: "Entoto Heritage Boutique Stay",
+      slug: "entoto-heritage-addis",
+      type: AccommodationType.GUESTHOUSE,
+      location: "Bole / Kazanchis, Addis Ababa",
+      region: "Addis Ababa",
+      description:
+        "Warm Ethiopian hospitality in central Addis Ababa featuring contemporary suites, courtyard buna roastery, and complimentary Bole Airport pickup.",
+      pricePerNightUSD: 85,
+      rating: 4.8,
+      reviewCount: 95,
+      amenities: ["Free Airport Pickup", "High-Speed Wi-Fi", "Traditional Breakfast", "24/7 Reception"],
+      imageUrl: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80",
+      featured: false,
+    },
+  ];
+
+  for (const acc of accommodations) {
+    const item = await prisma.accommodation.upsert({
+      where: { slug: acc.slug },
+      update: acc,
+      create: acc,
+    });
+    console.log(`✅ Seeded stay: ${item.name} (${item.region})`);
+  }
+
+  const transports = [
+    {
+      title: "Toyota Land Cruiser V8 4x4 + Expedition Driver",
+      slug: "toyota-land-cruiser-4x4-expedition",
+      vehicleType: VehicleType.FOUR_BY_FOUR,
+      location: "Addis Ababa / Nationwide",
+      capacity: 5,
+      includesDriver: true,
+      description:
+        "Heavy-duty air-conditioned 4x4 Land Cruiser equipped with dual spare tires, roof rack, and experienced bilingual expedition driver for Danakil, Omo Valley, and Bale.",
+      dailyRateUSD: 165,
+      features: ["Licensed Driver Included", "Air Conditioning", "Satellite Comms Ready", "Unlimited Regional Mileage"],
+      imageUrl: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80",
+      rating: 4.9,
+    },
+    {
+      title: "Bole International Airport VIP Private Transfer",
+      slug: "bole-airport-vip-transfer",
+      vehicleType: VehicleType.AIRPORT_SHUTTLE,
+      location: "Addis Ababa (ADD)",
+      capacity: 4,
+      includesDriver: true,
+      description:
+        "Stress-free meet-and-greet pickup directly outside Bole International Airport arrivals with flight tracking and direct drop-off to any Addis Ababa hotel.",
+      dailyRateUSD: 35,
+      features: ["Flight Delay Tracking", "Meet & Greet Sign", "Bottled Water", "24/7 Availability"],
+      imageUrl: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80",
+      rating: 4.9,
+    },
+    {
+      title: "Toyota HiAce 12-Seater Group Minibus",
+      slug: "toyota-hiace-12-seater-minibus",
+      vehicleType: VehicleType.MINIBUS,
+      location: "Northern Circuit (Gondar / Bahir Dar / Lalibela)",
+      capacity: 12,
+      includesDriver: true,
+      description:
+        "Spacious high-roof tourist minibus ideal for family groups and cultural tours along paved northern highways with generous luggage compartment.",
+      dailyRateUSD: 130,
+      features: ["12 Reclining Seats", "Experienced Driver", "AC & PA Mic", "Roof Luggage Carrier"],
+      imageUrl: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1200&q=80",
+      rating: 4.7,
+    },
+    {
+      title: "Highland Comfort SUV + Chauffeur",
+      slug: "highland-comfort-suv-chauffeur",
+      vehicleType: VehicleType.SUV,
+      location: "Addis Ababa, Hawassa & Rift Valley",
+      capacity: 4,
+      includesDriver: true,
+      description:
+        "Smooth executive SUV charter for business travelers, diplomatic guests, and Rift Valley weekend getaways to Bishoftu, Langano, and Hawassa.",
+      dailyRateUSD: 95,
+      features: ["English-Speaking Chauffeur", "Leather Interior", "Fuel & Insurance Included", "USB Charging"],
+      imageUrl: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80",
+      rating: 4.8,
+    },
+  ];
+
+  for (const tr of transports) {
+    const item = await prisma.transportOption.upsert({
+      where: { slug: tr.slug },
+      update: tr,
+      create: tr,
+    });
+    console.log(`✅ Seeded transport: ${item.title}`);
   }
 
   console.log("🎉 Database seed completed successfully!");

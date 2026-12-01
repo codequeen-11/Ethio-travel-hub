@@ -13,13 +13,14 @@ import { Container } from "#/components/common/Container";
 const exploreLinks = [
   { label: "Destinations", href: "/destinations" },
   { label: "Tours", href: "/tours" },
-  { label: "Trip Planner", href: "/plan" },
+  { label: "Hotels & Transport", href: "/hotels" },
   { label: "Local Guides", href: "/guides" },
+  { label: "Trip Planner", href: "/plan" },
 ];
 
 const partnerLinks = [
   { label: "For Travel Agencies", href: "/agency/dashboard" },
-  { label: "For Hotels", href: "#" },
+  { label: "For Hotels & Rides", href: "/hotels" },
   { label: "For Tour Guides", href: "/guides" },
   { label: "Become a Partner", href: "/register" },
 ];

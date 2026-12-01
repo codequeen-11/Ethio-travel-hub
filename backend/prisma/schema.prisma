@@ -253,3 +253,84 @@ model GuideInquiry {
   @@index([guideId])
 }
 
+enum AccommodationType {
+  ECO_LODGE
+  BOUTIQUE_HOTEL
+  RESORT
+  GUESTHOUSE
+}
+
+enum VehicleType {
+  FOUR_BY_FOUR
+  MINIBUS
+  AIRPORT_SHUTTLE
+  SUV
+}
+
+enum HospitalityListingType {
+  ACCOMMODATION
+  TRANSPORT
+}
+
+model Accommodation {
+  id                String            @id @default(uuid())
+  name              String
+  slug              String            @unique
+  type              AccommodationType
+  location          String
+  region            String
+  description       String
+  pricePerNightUSD  Decimal           @db.Decimal(10, 2)
+  rating            Decimal           @default(4.8) @db.Decimal(2, 1)
+  reviewCount       Int               @default(0)
+  amenities         String[]
+  imageUrl          String?
+  featured          Boolean           @default(false)
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([region])
+  @@index([type])
+}
+
+model TransportOption {
+  id              String      @id @default(uuid())
+  title           String
+  slug            String      @unique
+  vehicleType     VehicleType
+  location        String
+  capacity        Int
+  includesDriver  Boolean     @default(true)
+  description     String
+  dailyRateUSD    Decimal     @db.Decimal(10, 2)
+  features        String[]
+  imageUrl        String?
+  rating          Decimal     @default(4.8) @db.Decimal(2, 1)
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([vehicleType])
+}
+
+model HospitalityInquiry {
+  id             String                 @id @default(uuid())
+  listingType    HospitalityListingType
+  listingId      String
+  listingName    String
+  travelerName   String
+  travelerEmail  String
+  checkInDate    DateTime
+  durationUnits  Int                    @default(1)
+  guests         Int                    @default(1)
+  notes          String?
+  status         String                 @default("PENDING")
+
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+
+  @@index([listingType, listingId])
+}
+
+

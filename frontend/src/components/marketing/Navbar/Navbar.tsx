@@ -12,8 +12,9 @@ const links = [
   { to: "/", label: "Home" },
   { to: "/tours", label: "Tours" },
   { to: "/destinations", label: "Destinations" },
-  { to: "/guides", label: "Local Guides" },
-  { to: "/plan", label: "Trip Planner" },
+  { to: "/hotels", label: "Stays & Rides" },
+  { to: "/guides", label: "Guides" },
+  { to: "/plan", label: "Planner" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
@@ -96,7 +97,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-4 xl:gap-6 lg:flex">
             {links.map((link) => (
               <Link
                 key={link.to}
@@ -111,7 +112,7 @@ export function Navbar() {
                     ? "text-slate-600 hover:text-teal-700"
                     : "text-white/85 hover:text-white",
                 }}
-                className="relative text-sm font-medium transition-colors"
+                className="relative whitespace-nowrap text-sm font-medium transition-colors"
               >
                 {link.label}
               </Link>
