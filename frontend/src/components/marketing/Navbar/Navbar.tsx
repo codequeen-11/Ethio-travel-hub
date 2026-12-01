@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Building2, Compass, LogOut, Menu, User as UserIcon, X } from "lucide-react";
+import { Building2, Compass, LogOut, Menu, ShieldCheck, User as UserIcon, X } from "lucide-react";
 import { Link, useNavigate } from "@tanstack/react-router";
 
 import { Container } from "#/components/common/Container";
@@ -160,7 +160,19 @@ export function Navbar() {
 
             {user ? (
               <div className="flex items-center gap-3">
-                {user.role === "AGENCY" ? (
+                {user.role === "ADMIN" ? (
+                  <Link
+                    to="/admin"
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                      scrolled
+                        ? "bg-purple-50 text-purple-900 hover:bg-purple-100 border border-purple-200/80"
+                        : "bg-purple-600/30 text-white hover:bg-purple-600/40 backdrop-blur-sm border border-purple-400/50"
+                    }`}
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 text-purple-400" />
+                    Admin Console
+                  </Link>
+                ) : user.role === "AGENCY" ? (
                   <Link
                     to="/agency/dashboard"
                     className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
@@ -277,7 +289,16 @@ export function Navbar() {
             ))}
 
             {user && (
-              user.role === "AGENCY" ? (
+              user.role === "ADMIN" ? (
+                <Link
+                  to="/admin"
+                  onClick={closeMobileMenu}
+                  className="border-b border-slate-100 py-4 text-base font-semibold text-purple-900 flex items-center gap-2"
+                >
+                  <ShieldCheck className="h-4 w-4 text-purple-700" />
+                  Admin Console
+                </Link>
+              ) : user.role === "AGENCY" ? (
                 <Link
                   to="/agency/dashboard"
                   onClick={closeMobileMenu}

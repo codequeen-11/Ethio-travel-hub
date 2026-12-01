@@ -37,7 +37,12 @@ function LoginPage() {
       const res = await login(email, password);
 
       const destination =
-        search.returnTo || (res.user.role === "AGENCY" ? "/agency/dashboard" : "/tours");
+        search.returnTo ||
+        (res.user.role === "ADMIN"
+          ? "/admin"
+          : res.user.role === "AGENCY"
+            ? "/agency/dashboard"
+            : "/tours");
       navigate({ to: destination });
     } catch (err) {
       setError(
@@ -166,6 +171,13 @@ function LoginPage() {
                     className="text-left text-xs text-slate-600 hover:underline font-medium"
                   >
                     👉 Fill Agency: demo@ethiotravel.com
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => fillDemo("admin@ethiotravel.com", "AdminPassword123!")}
+                    className="text-left text-xs text-purple-700 hover:underline font-medium"
+                  >
+                    👉 Fill Admin: admin@ethiotravel.com
                   </button>
                 </div>
               </div>

@@ -58,6 +58,20 @@ async function main() {
   });
   console.log("✅ Seeded demo traveler: traveler@ethiotravel.com");
 
+  const adminPasswordHash = await bcrypt.hash("AdminPassword123!", 12);
+  await prisma.user.upsert({
+    where: { email: "admin@ethiotravel.com" },
+    update: {},
+    create: {
+      fullName: "System Administrator",
+      email: "admin@ethiotravel.com",
+      passwordHash: adminPasswordHash,
+      role: UserRole.ADMIN,
+      status: UserStatus.ACTIVE,
+    },
+  });
+  console.log("✅ Seeded demo admin: admin@ethiotravel.com");
+
 
   const tours = [
     {

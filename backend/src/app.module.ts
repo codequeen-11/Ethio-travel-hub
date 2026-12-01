@@ -36,6 +36,7 @@ import { ToursModule } from "./tours/tours.module";
 import { AgencyModule } from "./agency/agency.module";
 import { BookingsModule } from "./bookings/bookings.module";
 import { ReviewsModule } from "./reviews/reviews.module";
+import { AdminModule } from "./admin/admin.module";
 @Module({
   imports: [
     PrismaModule,
@@ -45,6 +46,7 @@ import { ReviewsModule } from "./reviews/reviews.module";
     AgencyModule,
     BookingsModule,
     ReviewsModule,
+    AdminModule,
   ],
 })
 export class AppModule {}
