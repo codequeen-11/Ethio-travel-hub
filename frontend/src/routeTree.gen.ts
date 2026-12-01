@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AgencyRouteImport } from './routes/agency'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DestinationsRouteImport } from './routes/destinations'
+import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MyBookingsRouteImport } from './routes/my-bookings'
 import { Route as RegisterRouteImport } from './routes/register'
@@ -57,6 +58,11 @@ const ContactRoute = ContactRouteImport.update({
 const DestinationsRoute = DestinationsRouteImport.update({
   id: '/destinations',
   path: '/destinations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesRoute = GuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -132,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/agency': typeof AgencyRouteWithChildren
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
+  '/guides': typeof GuidesRoute
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
   '/register': typeof RegisterRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
+  '/guides': typeof GuidesRoute
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
   '/register': typeof RegisterRoute
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   '/agency': typeof AgencyRouteWithChildren
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
+  '/guides': typeof GuidesRoute
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
   '/register': typeof RegisterRoute
@@ -195,6 +204,7 @@ export interface FileRouteTypes {
     | '/agency'
     | '/contact'
     | '/destinations'
+    | '/guides'
     | '/login'
     | '/my-bookings'
     | '/register'
@@ -215,6 +225,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/destinations'
+    | '/guides'
     | '/login'
     | '/my-bookings'
     | '/register'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '/agency'
     | '/contact'
     | '/destinations'
+    | '/guides'
     | '/login'
     | '/my-bookings'
     | '/register'
@@ -256,6 +268,7 @@ export interface RootRouteChildren {
   AgencyRoute: typeof AgencyRouteWithChildren
   ContactRoute: typeof ContactRoute
   DestinationsRoute: typeof DestinationsRoute
+  GuidesRoute: typeof GuidesRoute
   LoginRoute: typeof LoginRoute
   MyBookingsRoute: typeof MyBookingsRoute
   RegisterRoute: typeof RegisterRoute
@@ -304,6 +317,13 @@ declare module '@tanstack/react-router' {
       path: '/destinations'
       fullPath: '/destinations'
       preLoaderRoute: typeof DestinationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides': {
+      id: '/guides'
+      path: '/guides'
+      fullPath: '/guides'
+      preLoaderRoute: typeof GuidesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -452,6 +472,7 @@ const rootRouteChildren: RootRouteChildren = {
   AgencyRoute: AgencyRouteWithChildren,
   ContactRoute: ContactRoute,
   DestinationsRoute: DestinationsRoute,
+  GuidesRoute: GuidesRoute,
   LoginRoute: LoginRoute,
   MyBookingsRoute: MyBookingsRoute,
   RegisterRoute: RegisterRoute,

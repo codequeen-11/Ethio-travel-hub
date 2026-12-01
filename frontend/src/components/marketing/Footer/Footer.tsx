@@ -1,5 +1,6 @@
 
 import { Mail, MapPin } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import {
   FaFacebookF,
   FaInstagram,
@@ -10,22 +11,22 @@ import { FaXTwitter } from "react-icons/fa6";
 import { Container } from "#/components/common/Container";
 
 const exploreLinks = [
-  { label: "Destinations", href: "#" },
-  { label: "Tours", href: "#" },
+  { label: "Destinations", href: "/destinations" },
+  { label: "Tours", href: "/tours" },
   { label: "Hotels & Lodges", href: "#" },
-  { label: "Local Guides", href: "#" },
+  { label: "Local Guides", href: "/guides" },
 ];
 
 const partnerLinks = [
-  { label: "For Travel Agencies", href: "#" },
+  { label: "For Travel Agencies", href: "/agency/dashboard" },
   { label: "For Hotels", href: "#" },
-  { label: "For Tour Guides", href: "#" },
-  { label: "Become a Partner", href: "#" },
+  { label: "For Tour Guides", href: "/guides" },
+  { label: "Become a Partner", href: "/register" },
 ];
 
 const supportLinks = [
-  { label: "Help Center", href: "#" },
-  { label: "Contact Us", href: "#" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
   { label: "Terms & Conditions", href: "#" },
   { label: "Privacy Policy", href: "#" },
 ];
@@ -260,12 +261,21 @@ function FooterColumn({
       <ul className="mt-5 space-y-3">
         {links.map((link) => (
           <li key={link.label}>
-            <a
-              href={link.href}
-              className="text-sm text-slate-400 transition hover:text-teal-400"
-            >
-              {link.label}
-            </a>
+            {link.href.startsWith("/") ? (
+              <Link
+                to={link.href}
+                className="text-sm text-slate-400 transition hover:text-teal-400"
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                href={link.href}
+                className="text-sm text-slate-400 transition hover:text-teal-400"
+              >
+                {link.label}
+              </a>
+            )}
           </li>
         ))}
       </ul>

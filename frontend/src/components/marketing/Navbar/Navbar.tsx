@@ -12,6 +12,7 @@ const links = [
   { to: "/", label: "Home" },
   { to: "/tours", label: "Tours" },
   { to: "/destinations", label: "Destinations" },
+  { to: "/guides", label: "Local Guides" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];

@@ -206,3 +206,50 @@ model Review {
   @@index([tourId])
   @@index([userId])
 }
+
+model Guide {
+  id              String   @id @default(uuid())
+  fullName        String
+  slug            String   @unique
+  bio             String
+  region          String
+  languages       String[]
+  specialties     String[]
+  yearsExperience Int
+  dailyRateUSD    Decimal  @db.Decimal(10, 2)
+  avatarUrl       String?
+  verified        Boolean  @default(true)
+  rating          Decimal  @default(4.8) @db.Decimal(2, 1)
+  reviewCount     Int      @default(0)
+  licenseNumber   String?
+  phone           String?
+  email           String?
+
+  inquiries       GuideInquiry[]
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([region])
+  @@index([verified])
+}
+
+model GuideInquiry {
+  id            String   @id @default(uuid())
+  guideId       String
+  guide         Guide    @relation(fields: [guideId], references: [id], onDelete: Cascade)
+
+  travelerName  String
+  travelerEmail String
+  preferredDate DateTime
+  days          Int      @default(1)
+  groupSize     Int      @default(1)
+  message       String
+  status        String   @default("PENDING")
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([guideId])
+}
+
