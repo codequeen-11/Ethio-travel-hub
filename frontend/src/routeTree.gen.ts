@@ -18,6 +18,7 @@ import { Route as DestinationsRouteImport } from './routes/destinations'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MyBookingsRouteImport } from './routes/my-bookings'
+import { Route as PlanRouteImport } from './routes/plan'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ToursRouteImport } from './routes/tours'
 import { Route as AgencyIndexRouteImport } from './routes/agency.index'
@@ -73,6 +74,11 @@ const LoginRoute = LoginRouteImport.update({
 const MyBookingsRoute = MyBookingsRouteImport.update({
   id: '/my-bookings',
   path: '/my-bookings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanRoute = PlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -141,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/guides': typeof GuidesRoute
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
+  '/plan': typeof PlanRoute
   '/register': typeof RegisterRoute
   '/tours': typeof ToursRouteWithChildren
   '/agency/dashboard': typeof AgencyDashboardRoute
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/guides': typeof GuidesRoute
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
+  '/plan': typeof PlanRoute
   '/register': typeof RegisterRoute
   '/agency/dashboard': typeof AgencyDashboardRoute
   '/agency/tours': typeof AgencyToursRoute
@@ -183,6 +191,7 @@ export interface FileRoutesById {
   '/guides': typeof GuidesRoute
   '/login': typeof LoginRoute
   '/my-bookings': typeof MyBookingsRoute
+  '/plan': typeof PlanRoute
   '/register': typeof RegisterRoute
   '/tours': typeof ToursRouteWithChildren
   '/agency/dashboard': typeof AgencyDashboardRoute
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/login'
     | '/my-bookings'
+    | '/plan'
     | '/register'
     | '/tours'
     | '/agency/dashboard'
@@ -228,6 +238,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/login'
     | '/my-bookings'
+    | '/plan'
     | '/register'
     | '/agency/dashboard'
     | '/agency/tours'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/login'
     | '/my-bookings'
+    | '/plan'
     | '/register'
     | '/tours'
     | '/agency/dashboard'
@@ -271,6 +283,7 @@ export interface RootRouteChildren {
   GuidesRoute: typeof GuidesRoute
   LoginRoute: typeof LoginRoute
   MyBookingsRoute: typeof MyBookingsRoute
+  PlanRoute: typeof PlanRoute
   RegisterRoute: typeof RegisterRoute
   ToursRoute: typeof ToursRouteWithChildren
 }
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       path: '/my-bookings'
       fullPath: '/my-bookings'
       preLoaderRoute: typeof MyBookingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plan': {
+      id: '/plan'
+      path: '/plan'
+      fullPath: '/plan'
+      preLoaderRoute: typeof PlanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -475,6 +495,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesRoute: GuidesRoute,
   LoginRoute: LoginRoute,
   MyBookingsRoute: MyBookingsRoute,
+  PlanRoute: PlanRoute,
   RegisterRoute: RegisterRoute,
   ToursRoute: ToursRouteWithChildren,
 }

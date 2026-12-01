@@ -13,7 +13,7 @@ import { Container } from "#/components/common/Container";
 const exploreLinks = [
   { label: "Destinations", href: "/destinations" },
   { label: "Tours", href: "/tours" },
-  { label: "Hotels & Lodges", href: "#" },
+  { label: "Trip Planner", href: "/plan" },
   { label: "Local Guides", href: "/guides" },
 ];
 
