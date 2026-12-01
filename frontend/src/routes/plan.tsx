@@ -31,6 +31,7 @@ import { MarketingLayout } from "#/layouts/MarketingLayout";
 import { Container } from "#/components/common/Container";
 import { Button } from "#/components/ui/Button";
 import { convertUSD, formatPrice, useCurrency } from "#/lib/currency";
+import { useLanguage } from "#/lib/i18n";
 import {
   generateItinerary,
   type BudgetLevel,
@@ -124,6 +125,7 @@ const REGION_OPTIONS: Array<{ id: RegionPreference; label: string }> = [
 
 function PlanTripPage() {
   const [currency] = useCurrency();
+  const { t } = useLanguage();
 
   const [days, setDays] = useState(5);
   const [travelStyle, setTravelStyle] = useState<TravelStyle>("mixed");
@@ -188,15 +190,15 @@ function PlanTripPage() {
               <div className="max-w-3xl">
                 <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-800 border border-teal-200/70">
                   <Sparkles className="h-3.5 w-3.5" />
-                  AI-Powered Ethiopian Trip Planner
+                  {t.planner.badge}
                 </div>
 
                 <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-                  Build Your Custom Ethiopia Itinerary in Seconds
+                  {t.planner.heading}
                 </h1>
 
                 <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-                  Tell us your trip length, travel style, and budget. Our planner creates a realistic day-by-day route matched with bookable Ethiopian tour packages and certified local guides.
+                  {t.planner.subtitle}
                 </p>
               </div>
             </div>
@@ -380,7 +382,7 @@ function PlanTripPage() {
                   ) : (
                     <>
                       <Sparkles className="h-4 w-4" />
-                      Generate My Ethiopia Plan
+                      {t.planner.generateBtn}
                     </>
                   )}
                 </Button>

@@ -1,0 +1,20 @@
+{
+  "name": "EthioTravel Hub — Travel & Tour Platform",
+  "short_name": "EthioTravel",
+  "description": "Discover and book Ethiopian tours, eco-lodges, 4x4 transport, and certified local guides.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0f766e",
+  "background_color": "#ffffff",
+  "categories": ["travel", "tourism"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

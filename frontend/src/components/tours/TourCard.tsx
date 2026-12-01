@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 
 import type { Tour } from "#/lib/tours";
 import { formatPrice, useCurrency } from "#/lib/currency";
+import { useLanguage } from "#/lib/i18n";
 
 interface TourCardProps {
   tour: Tour;
@@ -10,6 +11,7 @@ interface TourCardProps {
 
 export function TourCard({ tour }: TourCardProps) {
   const [currency] = useCurrency();
+  const { t } = useLanguage();
   const durationDays = tour.durationDays ?? tour.duration ?? 1;
   const rating = Number(tour.rating ?? 0).toFixed(1);
   const reviews = tour.reviewCount ?? tour.reviews ?? 0;
@@ -91,7 +93,7 @@ export function TourCard({ tour }: TourCardProps) {
             params={{ tourId: slugOrId }}
             className="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800"
           >
-            View tour
+            {t.tours.viewTour}
           </Link>
         </div>
       </div>

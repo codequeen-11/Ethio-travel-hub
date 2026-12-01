@@ -25,6 +25,7 @@ import { Container } from "#/components/common/Container";
 import { Button } from "#/components/ui/Button";
 import { getStoredUser } from "#/lib/auth";
 import { convertUSD, formatPrice, useCurrency } from "#/lib/currency";
+import { useLanguage } from "#/lib/i18n";
 import {
   getGuides,
   submitGuideInquiry,
@@ -60,6 +61,7 @@ const LANGUAGES = [
 
 function GuidesPage() {
   const [currency] = useCurrency();
+  const { t } = useLanguage();
   const [guides, setGuides] = useState<LocalGuide[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -199,15 +201,15 @@ function GuidesPage() {
               <div className="max-w-3xl">
                 <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-800 border border-teal-200/70">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  Certified Ethiopian Local Guides
+                  {t.guides.badge}
                 </div>
 
                 <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-                  Explore Ethiopia with Trusted Local Experts
+                  {t.guides.heading}
                 </h1>
 
                 <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-                  Connect directly with Ministry-licensed mountain leaders, cultural historians, ornithologists, and multilingual guides across Ethiopia&apos;s iconic regions.
+                  {t.guides.subtitle}
                 </p>
               </div>
 

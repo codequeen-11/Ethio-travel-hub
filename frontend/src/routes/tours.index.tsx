@@ -8,8 +8,10 @@ import { getTours, type Tour } from "#/lib/tours";
 import { TourCard } from "#/components/tours/TourCard";
 import { TourSearch } from "#/components/tours/TourSearch";
 import { TourFilters } from "#/components/tours/TourFilters";
+import { useLanguage } from "#/lib/i18n";
 
 function ToursPage() {
+  const { t } = useLanguage();
   const [tours, setTours] = useState<Tour[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -118,15 +120,15 @@ function ToursPage() {
               <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-800">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Explore Ethiopia
+                  {t.tours.badge}
                 </div>
 
                 <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-                  Discover Unforgettable Journeys
+                  {t.tours.heading}
                 </h1>
 
                 <p className="mt-3 text-base leading-7 text-slate-600 sm:text-lg">
-                  Browse authentic travel experiences, mountain expeditions, historic circuits, and cultural tours across Ethiopia.
+                  {t.tours.subtitle}
                 </p>
               </div>
 

@@ -7,17 +7,7 @@ import { Logo } from "#/components/common/Logo";
 import { Button } from "#/components/ui/Button";
 import { clearAuthSession, getStoredUser, type User } from "#/lib/auth";
 import { useCurrency } from "#/lib/currency";
-
-const links = [
-  { to: "/", label: "Home" },
-  { to: "/tours", label: "Tours" },
-  { to: "/destinations", label: "Destinations" },
-  { to: "/hotels", label: "Stays & Rides" },
-  { to: "/guides", label: "Guides" },
-  { to: "/plan", label: "Planner" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
-];
+import { LANGUAGE_OPTIONS, useLanguage } from "#/lib/i18n";
 
 export function Navbar() {
   const navigate = useNavigate();
@@ -25,6 +15,18 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [currency, setCurrency] = useCurrency();
+  const { language, setLanguage, t } = useLanguage();
+
+  const links = [
+    { to: "/", label: t.nav.home },
+    { to: "/tours", label: t.nav.tours },
+    { to: "/destinations", label: t.nav.destinations },
+    { to: "/hotels", label: t.nav.hotels },
+    { to: "/guides", label: t.nav.guides },
+    { to: "/plan", label: t.nav.planner },
+    { to: "/about", label: t.nav.about },
+    { to: "/contact", label: t.nav.contact },
+  ];
 
   useEffect(() => {
     setUser(getStoredUser());
@@ -97,7 +99,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden items-center gap-4 xl:gap-6 lg:flex">
+          <nav className="hidden items-center gap-3 xl:gap-5 lg:flex">
             {links.map((link) => (
               <Link
                 key={link.to}
@@ -112,7 +114,7 @@ export function Navbar() {
                     ? "text-slate-600 hover:text-teal-700"
                     : "text-white/85 hover:text-white",
                 }}
-                className="relative whitespace-nowrap text-sm font-medium transition-colors"
+                className="relative whitespace-nowrap text-xs xl:text-sm font-medium transition-colors"
               >
                 {link.label}
               </Link>
@@ -120,10 +122,41 @@ export function Navbar() {
           </nav>
 
           {/* Desktop actions */}
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2 xl:gap-2.5 lg:flex shrink-0">
+            {/* Language Switcher Toggle (EN | አማ | ORO) */}
+            <div
+              role="group"
+              aria-label="Language selector"
+              className={`flex items-center rounded-xl p-0.5 border text-[11px] font-semibold transition ${
+                scrolled
+                  ? "bg-slate-100 border-slate-200 text-slate-700"
+                  : "bg-white/10 border-white/20 text-white backdrop-blur-sm"
+              }`}
+            >
+              {LANGUAGE_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => setLanguage(opt.code)}
+                  title={opt.nativeLabel}
+                  className={`px-1.5 py-1 rounded-lg transition ${
+                    language === opt.code
+                      ? scrolled
+                        ? "bg-white text-teal-900 shadow-xs font-bold"
+                        : "bg-white/30 text-white font-bold"
+                      : scrolled
+                        ? "text-slate-500 hover:text-slate-800"
+                        : "text-white/75 hover:text-white"
+                  }`}
+                >
+                  {opt.shortLabel}
+                </button>
+              ))}
+            </div>
+
             {/* Currency Switcher Toggle */}
             <div
-              className={`flex items-center rounded-xl p-0.5 border text-xs font-semibold transition ${
+              className={`flex items-center rounded-xl p-0.5 border text-[11px] font-semibold transition ${
                 scrolled
                   ? "bg-slate-100 border-slate-200 text-slate-700"
                   : "bg-white/10 border-white/20 text-white backdrop-blur-sm"
@@ -132,7 +165,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setCurrency("USD")}
-                className={`px-2 py-1 rounded-lg transition ${
+                className={`px-1.5 py-1 rounded-lg transition ${
                   currency === "USD"
                     ? scrolled
                       ? "bg-white text-teal-900 shadow-xs font-bold"
@@ -147,7 +180,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setCurrency("ETB")}
-                className={`px-2 py-1 rounded-lg transition ${
+                className={`px-1.5 py-1 rounded-lg transition ${
                   currency === "ETB"
                     ? scrolled
                       ? "bg-white text-teal-900 shadow-xs font-bold"
@@ -162,47 +195,47 @@ export function Navbar() {
             </div>
 
             {user ? (
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 {user.role === "ADMIN" ? (
                   <Link
                     to="/admin"
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition whitespace-nowrap ${
                       scrolled
                         ? "bg-purple-50 text-purple-900 hover:bg-purple-100 border border-purple-200/80"
                         : "bg-purple-600/30 text-white hover:bg-purple-600/40 backdrop-blur-sm border border-purple-400/50"
                     }`}
                   >
                     <ShieldCheck className="h-3.5 w-3.5 text-purple-400" />
-                    Admin Console
+                    {t.nav.adminConsole}
                   </Link>
                 ) : user.role === "AGENCY" ? (
                   <Link
                     to="/agency/dashboard"
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition whitespace-nowrap ${
                       scrolled
                         ? "bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200/80"
                         : "bg-amber-500/25 text-white hover:bg-amber-500/35 backdrop-blur-sm border border-amber-400/40"
                     }`}
                   >
                     <Building2 className="h-3.5 w-3.5 text-amber-500" />
-                    Agency Portal
+                    {t.nav.agencyPortal}
                   </Link>
                 ) : (
                   <Link
                     to="/my-bookings"
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition whitespace-nowrap ${
                       scrolled
                         ? "bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200/60"
                         : "bg-white/15 text-white hover:bg-white/25 backdrop-blur-sm"
                     }`}
                   >
                     <Compass className="h-3.5 w-3.5" />
-                    My Bookings
+                    {t.nav.myBookings}
                   </Link>
                 )}
 
                 <span
-                  className={`text-sm font-medium flex items-center gap-1.5 ${
+                  className={`hidden xl:flex text-sm font-medium items-center gap-1.5 ${
                     scrolled ? "text-slate-800" : "text-white"
                   }`}
                 >
@@ -213,26 +246,26 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className={`inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition whitespace-nowrap ${
                     scrolled
                       ? "border border-slate-200 text-slate-700 hover:bg-slate-50"
                       : "bg-white/10 text-white hover:bg-white/20"
                   }`}
                 >
                   <LogOut className="h-3.5 w-3.5" />
-                  Sign out
+                  {t.nav.signOut}
                 </button>
               </div>
             ) : (
               <>
                 <Link to="/login">
-                  <Button variant={scrolled ? "outline" : "ghost"}>
-                    Login
+                  <Button variant={scrolled ? "outline" : "ghost"} size="sm">
+                    {t.nav.login}
                   </Button>
                 </Link>
 
                 <Link to="/register">
-                  <Button>Get Started</Button>
+                  <Button size="sm">{t.nav.getStarted}</Button>
                 </Link>
               </>
             )}
@@ -299,7 +332,7 @@ export function Navbar() {
                   className="border-b border-slate-100 py-4 text-base font-semibold text-purple-900 flex items-center gap-2"
                 >
                   <ShieldCheck className="h-4 w-4 text-purple-700" />
-                  Admin Console
+                  {t.nav.adminConsole}
                 </Link>
               ) : user.role === "AGENCY" ? (
                 <Link
@@ -308,7 +341,7 @@ export function Navbar() {
                   className="border-b border-slate-100 py-4 text-base font-semibold text-amber-800 flex items-center gap-2"
                 >
                   <Building2 className="h-4 w-4 text-amber-600" />
-                  Agency Partner Portal
+                  {t.nav.agencyPortal}
                 </Link>
               ) : (
                 <Link
@@ -317,15 +350,38 @@ export function Navbar() {
                   className="border-b border-slate-100 py-4 text-base font-semibold text-teal-700 flex items-center gap-2"
                 >
                   <Compass className="h-4 w-4" />
-                  My Bookings
+                  {t.nav.myBookings}
                 </Link>
               )
             )}
 
-            {/* Mobile Currency Selector */}
-            <div className="mt-4 flex items-center justify-between border-y border-slate-100 py-3">
+            {/* Mobile Language Selector */}
+            <div className="mt-4 flex items-center justify-between border-t border-slate-100 py-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Display Currency
+                {t.nav.language}
+              </span>
+              <div className="flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-200 text-xs font-semibold">
+                {LANGUAGE_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    onClick={() => setLanguage(opt.code)}
+                    className={`px-2.5 py-1 rounded-lg transition ${
+                      language === opt.code
+                        ? "bg-white text-teal-900 shadow-xs font-bold"
+                        : "text-slate-500"
+                    }`}
+                  >
+                    {opt.nativeLabel}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Mobile Currency Selector */}
+            <div className="flex items-center justify-between border-y border-slate-100 py-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                {t.nav.displayCurrency}
               </span>
               <div className="flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-200 text-xs font-semibold">
                 <button
@@ -365,19 +421,19 @@ export function Navbar() {
                     className="w-full flex items-center justify-center gap-2"
                   >
                     <LogOut className="h-4 w-4" />
-                    Sign out
+                    {t.nav.signOut}
                   </Button>
                 </div>
               ) : (
                 <>
                   <Link to="/login" onClick={closeMobileMenu} className="w-full sm:flex-1">
                     <Button variant="outline" className="w-full">
-                      Login
+                      {t.nav.login}
                     </Button>
                   </Link>
 
                   <Link to="/register" onClick={closeMobileMenu} className="w-full sm:flex-1">
-                    <Button className="w-full">Get Started</Button>
+                    <Button className="w-full">{t.nav.getStarted}</Button>
                   </Link>
                 </>
               )}

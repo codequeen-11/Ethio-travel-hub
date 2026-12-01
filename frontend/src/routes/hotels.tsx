@@ -22,6 +22,7 @@ import { Container } from "#/components/common/Container";
 import { Button } from "#/components/ui/Button";
 import { getStoredUser } from "#/lib/auth";
 import { convertUSD, formatPrice, useCurrency } from "#/lib/currency";
+import { useLanguage } from "#/lib/i18n";
 import {
   getAccommodations,
   getTransports,
@@ -52,6 +53,7 @@ const VEHICLE_TYPE_LABELS: Record<VehicleType, string> = {
 
 function HotelsAndTransportPage() {
   const [currency] = useCurrency();
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<"STAYS" | "TRANSPORT">("STAYS");
 
   const [stays, setStays] = useState<Accommodation[]>([]);
@@ -223,15 +225,15 @@ function HotelsAndTransportPage() {
               <div className="max-w-3xl">
                 <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-800 border border-teal-200/70">
                   <BedDouble className="h-3.5 w-3.5" />
-                  Hotels, Eco-Lodges & 4x4 Transport
+                  {t.hotels.badge}
                 </div>
 
                 <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-                  Curated Ethiopian Stays & Expedition Vehicles
+                  {t.hotels.heading}
                 </h1>
 
                 <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-                  Reserve cliffside eco-lodges, lakeside resorts, airport transfers, and driver-equipped 4x4 Land Cruisers vetted by our partner network.
+                  {t.hotels.subtitle}
                 </p>
               </div>
 
@@ -248,7 +250,7 @@ function HotelsAndTransportPage() {
                     }`}
                   >
                     <BedDouble className="h-4 w-4" />
-                    Hotels & Eco-Lodges ({stays.length})
+                    {t.hotels.staysTab} ({stays.length})
                   </button>
 
                   <button
@@ -261,7 +263,7 @@ function HotelsAndTransportPage() {
                     }`}
                   >
                     <Car className="h-4 w-4" />
-                    4x4 & Transfers ({transports.length})
+                    {t.hotels.transportTab} ({transports.length})
                   </button>
                 </div>
 

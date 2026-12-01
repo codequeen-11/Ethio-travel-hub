@@ -9,6 +9,7 @@ import {
 import { FaXTwitter } from "react-icons/fa6";
 
 import { Container } from "#/components/common/Container";
+import { useLanguage } from "#/lib/i18n";
 
 const exploreLinks = [
   { label: "Destinations", href: "/destinations" },
@@ -69,6 +70,8 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="bg-slate-950 text-white">
       <Container>
@@ -92,8 +95,7 @@ export function Footer() {
             </a>
 
             <p className="mt-5 text-sm leading-7 text-slate-400">
-              Discover Ethiopia through local experiences, trusted
-              tourism providers, and personalized travel planning.
+              {t.footer.tagline}
             </p>
 
             {/* Contact */}
@@ -148,19 +150,19 @@ export function Footer() {
 
           {/* Explore */}
           <FooterColumn
-            title="Explore"
+            title={t.footer.explore}
             links={exploreLinks}
           />
 
           {/* Partners */}
           <FooterColumn
-            title="For partners"
+            title={t.footer.partners}
             links={partnerLinks}
           />
 
           {/* Support */}
           <FooterColumn
-            title="Support"
+            title={t.footer.support}
             links={supportLinks}
           />
         </div>
