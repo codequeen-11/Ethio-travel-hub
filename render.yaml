@@ -1,0 +1,30 @@
+databases:
+  - name: ethiotravel-db
+    databaseName: ethiotravel
+    user: ethiotravel
+    plan: free
+
+services:
+  - type: web
+    name: ethiotravel-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ethiotravel-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CORS_ORIGIN
+        value: https://ethiotravel-hub.vercel.app
+      - key: ALLOW_VERCEL_PREVIEWS
+        value: "true"
