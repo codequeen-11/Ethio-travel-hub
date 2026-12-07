@@ -23,26 +23,20 @@ This project is a monorepo with:
 
 ---
 
-## Step 2: Prepare & Deploy Frontend on Vercel
+## Step 2: Deploy Frontend on Vercel
 
-1. **Optional/Recommended for TanStack Start SSR on Vercel**:
-   If Vercel requires the Nitro adapter for TanStack Start SSR functions, install `nitro` in `frontend/` and add `nitro()` to `frontend/vite.config.ts`:
-   ```bash
-   cd frontend
-   npm install nitro
-   ```
-   ```ts
-   import { nitro } from 'nitro/vite'
-   // add nitro() inside plugins: [devtools(), tailwindcss(), tanstackStart(), nitro(), viteReact()]
-   ```
-2. In the **Vercel Dashboard**, click **Add New → Project** and import `Ethio-travel-hub`.
-3. Configure Project Settings:
+The frontend uses TanStack Start in **SPA mode** (`spa.enabled: true` with `prerender.outputPath: '/index'` in [`frontend/vite.config.ts`](./frontend/vite.config.ts)), which generates static files under `frontend/dist/client/` (including `index.html`) and routes client-side paths via [`frontend/vercel.json`](./frontend/vercel.json) without requiring Nitro.
+
+1. In the **Vercel Dashboard**, click **Add New → Project** and import `Ethio-travel-hub`.
+2. Configure Project Settings:
    - **Root Directory**: `frontend`
-   - **Framework Preset**: `TanStack Start` (detected via `frontend/vercel.json`)
-   - **Build Command**: `npm run build`
+   - **Framework Preset**: `Vite` or `Other` (or keep `TanStack Start` with Output Directory set to `dist/client`)
+   - **Install Command**: `npm install --include=dev` (configured in `frontend/vercel.json`)
+   - **Build Command**: `npm run build` (configured in `frontend/vercel.json`)
+   - **Output Directory**: `dist/client` (configured in `frontend/vercel.json`)
    - **Environment Variables**:
      - `VITE_API_URL` = `https://ethiotravel-api.onrender.com` *(your live Render URL, no trailing slash)*
-4. Click **Deploy**. Once live, copy your Vercel URL (e.g. `https://ethiotravel-hub.vercel.app`).
+3. Click **Deploy**. Once live, copy your Vercel URL (e.g. `https://ethiotravel-hub.vercel.app`).
 
 ---
 
